@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for harry · valentine</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fef7f0;
+            font-family: 'Cormorant Garamond', serif;
+            color: #3e2c2a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ----- HIỆU ỨNG NỀN ĐỘNG ----- */
+        @keyframes softGlow {
+            0%, 100% { background-color: #fef7f0; }
+            50% { background-color: #fff2e9; }
+        }
+
+        @keyframes floatingParticles {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: softGlow 8s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        .particle {
+            position: fixed;
+            font-size: 1.2rem;
+            color: rgba(200, 150, 140, 0.15);
+            pointer-events: none;
+            z-index: -1;
+            animation: floatingParticles 15s linear infinite;
+            user-select: none;
+        }
+
+        /* ----- HOA VĂN TRANG TRÍ QUANH NỀN ----- */
+        .floral-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .floral-pattern::before {
+            content: "❀ ❁ ✿ ❀ ✾ ❁ ❀ ✿";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.2rem;
+            color: rgba(160, 90, 80, 0.2);
+            letter-spacing: 12px;
+            transform: rotate(-2deg);
+            white-space: nowrap;
+            animation: sparkle 4s ease-in-out infinite;
+        }
+        .floral-pattern::after {
+            content: "✿ ❀ ✾ ❁ ❀ ✿ ❀ ✾";
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 1.2rem;
+            color: rgba(160, 90, 80, 0.2);
+            letter-spacing: 12px;
+            transform: rotate(2deg);
+            white-space: nowrap;
+            animation: sparkle 4s ease-in-out infinite 1s;
+        }
+        .corner-flower {
+            position: fixed;
+            font-size: 2.5rem;
+            color: rgba(180, 110, 100, 0.2);
+            z-index: 2;
+            pointer-events: none;
+            animation: sway 6s ease-in-out infinite;
+        }
+        .corner-1 { top: 5px; left: 5px; transform: rotate(-15deg); animation-delay: 0s; }
+        .corner-2 { top: 5px; right: 5px; transform: rotate(15deg); animation-delay: 1s; }
+        .corner-3 { bottom: 5px; left: 5px; transform: rotate(15deg); animation-delay: 2s; }
+        .corner-4 { bottom: 5px; right: 5px; transform: rotate(-15deg); animation-delay: 3s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+
+        /* ----- TRÁI TIM + HOA BAY ----- */
+        .floating-decor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-decor i {
+            position: absolute;
+            animation: float 18s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0.2; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        .overlay {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 250, 245, 0.96);
+            backdrop-filter: blur(4px);
+            border: 1.5px solid rgba(160, 80, 70, 0.18);
+            padding: 48px 44px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(100, 50, 40, 0.05);
+            position: relative;
+        }
+
+        /* ----- PHONG BÌ THƯ ----- */
+        .envelope-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.5s;
+        }
+        .mail-notification {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #b28b80;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            animation: fadeInGentle 1s ease;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(200, 150, 140, 0.1);
+        }
+        .envelope-icon {
+            font-size: 6rem;
+            color: #9f6b5c;
+            margin-bottom: 20px;
+            cursor: pointer;
+            filter: drop-shadow(0 6px 12px rgba(140, 70, 60, 0.1));
+            transition: all 0.3s ease;
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+        .envelope-icon:hover {
+            transform: scale(1.08);
+            color: #b47c6e;
+            animation: none;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .envelope-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: #7a4e44;
+            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+        }
+        .click-hint {
+            font-size: 1rem;
+            margin-top: 25px;
+            color: #b28b80;
+            font-style: italic;
+            border-bottom: 1px dashed #dbb9ae;
+            padding-bottom: 6px;
+        }
+        .click-hint i {
+            animation: bounce 1.6s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* ----- CÂU HỎI VALENTINE ----- */
+        .question-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeGentle 0.9s ease;
+            width: 100%;
+        }
+        .question-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #7a4e44;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 4px rgba(200, 150, 140, 0.2);
+        }
+        .valentine-buttons {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+        }
+        .valentine-btn {
+            background: rgba(160, 90, 80, 0.08);
+            border: 1.5px solid #c99b8e;
+            padding: 12px 40px;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: #6a4a42;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+            letter-spacing: 2px;
+            box-shadow: 0 4px 12px rgba(150, 80, 70, 0.08);
+            border-radius: 0;
+        }
+        .valentine-btn:hover {
+            background: #dbb9ae;
+            border-color: #b48274;
+            color: #3e2c2a;
+            box-shadow: 0 0 18px rgba(200, 140, 120, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* ----- TRANG 2: VALENTINE CHÍNH (ĐÃ BỎ ẢNH HARRY) ----- */
+        .valentine-page {
+            display: none;
+            flex-direction: column;
+            animation: fadeGentle 0.9s ease;
+            width: 100%;
+        }
+        @keyframes fadeGentle {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Đã xóa phần ảnh Harry (main-image) */
+        .music-embed {
+            margin: 5px 0 15px;
+            width: 100%;
+        }
+        iframe {
+            border-radius: 4px;
+            border: none;
+            width: 100%;
+            height: 80px;
+            filter: sepia(0.08);
+        }
+        .song-label {
+            color: #9f7a6f;
+            margin-top: 6px;
+            font-style: italic;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .song-label i {
+            animation: heartbeat 1.8s ease-in-out infinite;
+            color: #c2857a;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .short-message {
+            margin: 30px 0 25px;
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #6a4a42;
+            background: rgba(200, 160, 150, 0.04);
+            border-left: 3px solid #dbb9ae;
+            border-right: 3px solid #dbb9ae;
+            letter-spacing: 0.5px;
+        }
+        .short-message i {
+            color: #c2857a;
+            margin: 0 8px;
+            animation: gentleSpin 4s ease-in-out infinite;
+        }
+        @keyframes gentleSpin {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        .letter-content {
+            background: rgba(255, 245, 240, 0.5);
+            padding: 35px 35px;
+            border: 1px solid rgba(180, 120, 110, 0.15);
+            margin-top: 10px;
+        }
+        .letter-content h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.4rem;
+            color: #7a4e44;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border-bottom: 1px dashed #dbb9ae;
+            padding-bottom: 15px;
+        }
+        .letter-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 22px;
+            color: #4a3530;
+        }
+        .letter-content blockquote {
+            background: rgba(200, 160, 150, 0.08);
+            padding: 22px 28px;
+            margin: 28px 0;
+            border-left: 4px solid #cfa99e;
+            font-style: italic;
+            color: #5e3c36;
+            font-size: 1.2rem;
+        }
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            text-align: right;
+            margin-top: 30px;
+            color: #7a4e44;
+            border-top: 1px dashed #dbb9ae;
+            padding-top: 25px;
+        }
+        .signature span {
+            font-size: 1.5rem;
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            margin-top: 5px;
+            color: #8b5e54;
+        }
+
+        .footer-date {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: #b1857a;
+            font-weight: 500;
+        }
+
+        .next-btn {
+            background: rgba(160, 90, 80, 0.08);
+            border: 1.5px solid #c99b8e;
+            padding: 12px 40px;
+            font-size: 1.3rem;
+            font-family: 'Dancing Script', cursive;
+            color: #6a4a42;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 25px auto 15px;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+        .next-btn:hover {
+            background: #dbb9ae;
+            border-color: #b48274;
+            color: #3e2c2a;
+            transform: scale(1.05);
+        }
+
+        /* ----- TRANG 3: TẶNG HOA - GIỮ NGUYÊN (BÓ HOA + ẢNH CỦA BẠN) ----- */
+        .flower-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeGentle 0.9s ease;
+            width: 100%;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #dbb9ae;
+        }
+
+        .main-polaroid {
+            background: white;
+            padding: 15px 15px 25px 15px;
+            box-shadow: 0 12px 28px rgba(100, 70, 60, 0.12);
+            border-radius: 2px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(200, 170, 160, 0.25);
+            transition: all 0.4s ease;
+        }
+        .main-polaroid:hover {
+            transform: scale(1.02);
+            box-shadow: 0 18px 35px rgba(100, 70, 60, 0.18);
+        }
+
+        .main-polaroid img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 1px solid #f2e6e2;
+        }
+
+        .main-caption {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 1rem;
+            color: #8b6b62;
+            font-style: italic;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .korean-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .polaroid-frame {
+            background: white;
+            padding: 12px 12px 20px 12px;
+            box-shadow: 0 8px 20px rgba(100, 70, 60, 0.1);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(200, 170, 160, 0.2);
+        }
+        .polaroid-frame:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(100, 70, 60, 0.15);
+        }
+
+        .polaroid-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 1px solid #f0e4e0;
+        }
+
+        .polaroid-caption {
+            font-size: 0.9rem;
+            color: #a08176;
+            font-style: italic;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .flower-message-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .white-heart {
+            font-size: 2.2rem;
+            color: #d0b9b0;
+            animation: heartFloat 3.5s ease-in-out infinite;
+            display: inline-block;
+        }
+        .white-heart-left {
+            animation-delay: 0s;
+        }
+        .white-heart-right {
+            animation-delay: 0.5s;
+        }
+        @keyframes heartFloat {
+            0%, 100% { transform: scale(1) translateY(0); opacity: 0.7; }
+            50% { transform: scale(1.1) translateY(-5px); opacity: 1; }
+        }
+
+        .flower-message-eng {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #7a4e44;
+            background: rgba(255, 240, 235, 0.7);
+            padding: 22px 25px;
+            margin: 0;
+            border-radius: 30px 10px 30px 10px;
+            border: 2px dashed #dbb9ae;
+            line-height: 1.6;
+            text-align: center;
+            font-weight: 500;
+            max-width: 500px;
+        }
+
+        /* ----- BÓ HOA TỪ 8 ẢNH KHÁC NHAU (GIỮ NGUYÊN) ----- */
+        .flower-bouquet {
+            margin-top: 40px;
+            margin-bottom: 30px;
+            width: 100%;
+            text-align: center;
+            padding: 20px 10px;
+            background: rgba(255, 245, 240, 0.3);
+            border-radius: 40px 40px 20px 20px;
+        }
+
+        .bouquet-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #7a4e44;
+            margin-bottom: 35px;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(200, 150, 140, 0.1);
+        }
+
+        .bouquet-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: swayFlower 3.5s ease-in-out infinite;
+            transform-origin: bottom center;
+            position: relative;
+        }
+
+        .flower:nth-child(1) { animation-delay: 0s; }
+        .flower:nth-child(2) { animation-delay: 0.2s; }
+        .flower:nth-child(3) { animation-delay: 0.4s; }
+        .flower:nth-child(4) { animation-delay: 0.6s; }
+        .flower:nth-child(5) { animation-delay: 0.8s; }
+        .flower:nth-child(6) { animation-delay: 1s; }
+        .flower:nth-child(7) { animation-delay: 1.2s; }
+        .flower:nth-child(8) { animation-delay: 1.4s; }
+
+        @keyframes swayFlower {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(4deg); }
+            75% { transform: rotate(-4deg); }
+        }
+
+        .flower-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffe4dc;
+            box-shadow: 0 6px 16px rgba(160, 100, 90, 0.2);
+            margin-bottom: -8px;
+            transition: all 0.3s ease;
+            z-index: 3;
+            position: relative;
+        }
+
+        .flower-img:hover {
+            transform: scale(1.15);
+            border-color: #ffc8bc;
+            box-shadow: 0 10px 25px rgba(160, 100, 90, 0.3);
+        }
+
+        .flower-stem {
+            width: 3px;
+            height: 55px;
+            background: linear-gradient(to bottom, #9fc79f, #5f8b5f);
+            display: block;
+            border-radius: 2px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .flower-leaf {
+            position: absolute;
+            width: 18px;
+            height: 12px;
+            background: linear-gradient(45deg, #8fbc8f, #6b8e6b);
+            border-radius: 80% 0 80% 0;
+            bottom: 30px;
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        .flower-leaf.left {
+            left: -10px;
+            transform: rotate(-35deg);
+        }
+
+        .flower-leaf.right {
+            right: -10px;
+            transform: rotate(35deg);
+        }
+
+        .bouquet-message-eng {
+            font-size: 1.2rem;
+            color: #a87b6b;
+            margin-top: 20px;
+            font-style: italic;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-top: 1px dashed #dbb9ae;
+            display: inline-block;
+        }
+
+        /* ----- TRANG 5: TRANG RIÊNG CHO ẢNH cp1.png (PHÓNG TO) ----- */
+        .single-image-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeGentle 0.9s ease;
+            width: 100%;
+            min-height: 500px; /* Đảm bảo đủ không gian cho ảnh to */
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #dbb9ae;
+        }
+
+        .full-image-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .full-image-container img {
+            width: 100%;
+            max-width: 100%; /* Cho phép ảnh co giãn theo container */
+            height: auto;
+            border: none; /* Bỏ viền để ảnh che phủ tốt hơn */
+            box-shadow: 0 15px 30px rgba(100, 70, 60, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .full-image-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .single-image-quote {
+            font-size: 1.5rem;
+            color: #7a4e44;
+            font-style: italic;
+            margin: 30px 0 20px;
+            padding: 0 20px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            border-bottom: 1px solid #ecd4cc;
+            border-top: 1px solid #ecd4cc;
+            padding: 20px 0;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .back-to-flower-btn {
+            background: rgba(160, 90, 80, 0.08);
+            border: 1.5px solid #c99b8e;
+            padding: 12px 40px;
+            font-size: 1.3rem;
+            font-family: 'Dancing Script', cursive;
+            color: #6a4a42;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 20px auto 10px;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+        .back-to-flower-btn:hover {
+            background: #dbb9ae;
+            border-color: #b48274;
+            color: #3e2c2a;
+            transform: scale(1.05);
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- HIỆU ỨNG NỀN ĐỘNG - PARTICLES -->
+    <div id="particles-container"></div>
+
+    <!-- HOA VĂN TRANG TRÍ -->
+    <div class="floral-pattern"></div>
+    <div class="corner-flower corner-1">❀</div>
+    <div class="corner-flower corner-2">✿</div>
+    <div class="corner-flower corner-3">❁</div>
+    <div class="corner-flower corner-4">✾</div>
+
+    <!-- TRÁI TIM + HOA BAY -->
+    <div class="floating-decor" id="floatingDecor"></div>
+
+    <div class="overlay">
+        <div class="card">
+            <!-- TRANG 1: PHONG BÌ -->
+            <div id="envelopePage" class="envelope-page">
+                <div class="mail-notification">
+                    You got a mail !
+                </div>
+                <div class="envelope-icon" id="envelopeClick">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="envelope-text">To my Harry,</div>
+                <div class="click-hint">
+                    <i class="fas fa-hand-pointer" style="margin-right: 8px;"></i> Click to open
+                </div>
+            </div>
+
+            <!-- TRANG 2: CÂU HỎI VALENTINE -->
+            <div id="questionPage" class="question-container" style="display: none;">
+                <div class="question-title">May I be your Valentine?</div>
+                <div class="valentine-buttons">
+                    <button id="yesBtn" class="valentine-btn">Yes</button>
+                    <button id="ofcourseBtn" class="valentine-btn">Of Course</button>
+                </div>
+                <div style="margin-top: 30px; font-size: 1rem; color: #b68b80;">
+                    <i class="fas fa-flower"></i> 14.02.2026 <i class="fas fa-flower"></i>
+                </div>
+            </div>
+
+            <!-- TRANG 3: VALENTINE CHÍNH (ĐÃ BỎ ẢNH HARRY) -->
+            <div id="valentinePage" class="valentine-page" style="display: none;">
+                <!-- ĐÃ XÓC MẤT <img class="main-image" src="YOUR_HARRY_IMAGE_URL_HERE"...> -->
+                <!-- NHẠC SOFT SPOT -->
+                <div class="music-embed">
+                    <iframe 
+                        src="https://open.spotify.com/embed/track/2aL4lMGhWdPpyPL6COPou7?utm_source=generator&theme=0" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                    <div class="song-label">
+                        <i class="fas fa-heart"></i> soft spot · keshi — this song always reminds me of you <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+
+                <!-- CÂU NGẮN -->
+                <div class="short-message">
+                    <i class="fas fa-flower"></i> Every love story is beautiful, but ours is my favorite. <i class="fas fa-flower"></i>
+                </div>
+
+                <!-- BỨC THƯ -->
+                <div class="letter-content">
+                    <h1>Happy Valentine's Day</h1>
+                    <p><strong>To my Harry,</strong></p>
+                    <p>Happy Valentine's Day. Just a reminder that you're my favorite person to do nothing with, and my favorite person to do everything with. There's no one else I'd rather share the extraordinary and the wonderfully ordinary with.</p>
+                    <p>I wanted to say thank you. Thanks for being my safe place, my biggest supporter, and the one I always want to tell my random thoughts to first. There's this quiet strength in our connection that makes everything feel better.</p>
+                    <p>It's funny how true that saying is: you really are my favorite 'hello' and my hardest 'goodbye'.</p>
+                    <blockquote>
+                        On this Valentine's Day, I just want you to know how deeply grateful I am for you—for all the big talks and the comfortable silences. You're my favorite person to share the everyday with, and that's the best gift of all.
+                    </blockquote>
+                    <p>Looking forward to all the simple, shared moments still to come.</p>
+                    <div class="signature">
+                        Xo,<br><span>Naams</span>
+                    </div>
+                </div>
+
+                <div class="footer-date">
+                    ❀ 14.02.2026 ❀
+                </div>
+
+                <button id="toFlowerPageBtn" class="next-btn" style="margin-top: 35px;">
+                    <i class="fas fa-flower"></i> A little something for you <i class="fas fa-flower"></i>
+                </button>
+            </div>
+
+            <!-- TRANG 4: TẶNG HOA - GIỮ NGUYÊN (BÓ HOA + ẢNH CỦA BẠN) -->
+            <div id="flowerPage" class="flower-page" style="display: none;">
+
+                <!-- ẢNH CHÍNH - three.jpg (me) -->
+                <div class="main-polaroid">
+                    <img src="https://i.postimg.cc/RhQT0VgK/three.jpg" alt="me">
+                    <div class="main-caption">
+                        🤍 me 🤍
+                    </div>
+                </div>
+
+                <!-- GRID 2 ẢNH -->
+                <div class="korean-grid">
+                    <!-- ẢNH ÁO TRẮNG - tuo.jpg (your wife) -->
+                    <div class="polaroid-frame" style="transform: rotate(-2deg);">
+                        <img class="polaroid-img" src="https://i.postimg.cc/C1RtdD81/tuo.jpg" alt="your wife">
+                        <div class="polaroid-caption">
+                            ✦ your wife ✦
+                        </div>
+                    </div>
+                    <!-- ẢNH one.jpg - your lover -->
+                    <div class="polaroid-frame" style="transform: rotate(3deg); margin-top: 10px;">
+                        <img class="polaroid-img" src="https://i.postimg.cc/cCgjTQkk/one.jpg" alt="your lover">
+                        <div class="polaroid-caption">
+                            ✦ your lover ✦
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CÂU NÓI VỚI TRÁI TIM TRẮNG -->
+                <div class="flower-message-container">
+                    <span class="white-heart white-heart-left">🤍</span>
+                    <div class="flower-message-eng">
+                        "Sending you the most beautiful and precious flower this Valentine's Day — it's me."
+                    </div>
+                    <span class="white-heart white-heart-right">🤍</span>
+                </div>
+
+                <!-- BÓ HOA - 8 ẢNH KHÁC NHAU -->
+                <div class="flower-bouquet">
+                    <h3 class="bouquet-title">A bouquet of me for you 💐</h3>
+                    <div class="bouquet-container">
+                        <!-- Bông 1 - fo.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/t4N3FFMG/fo.jpg" alt="flower 1" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 2 - 5.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/NMcvZqx5/5.jpg" alt="flower 2" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 3 - 6.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/Df53pN4Z/6.jpg" alt="flower 3" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 4 - 7.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/13qTS7Xt/7.jpg" alt="flower 4" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 5 - 8.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/sXV0pVcM/8.jpg" alt="flower 5" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 6 - 9.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/0N9C4VJh/9.jpg" alt="flower 6" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 7 - one.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/cCgjTQkk/one.jpg" alt="flower 7" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                        <!-- Bông 8 - three.jpg -->
+                        <div class="flower">
+                            <img src="https://i.postimg.cc/RhQT0VgK/three.jpg" alt="flower 8" class="flower-img">
+                            <span class="flower-stem"></span>
+                            <span class="flower-leaf left"></span>
+                            <span class="flower-leaf right"></span>
+                        </div>
+                    </div>
+                    <p class="bouquet-message-eng">"A thousand pieces of me, all for you."</p>
+                </div>
+
+                <div style="margin-top: 20px; color: #b1857a; font-size: 1rem; letter-spacing: 3px;">
+                    ❀ 14.02.2026 ❀
+                </div>
+
+                <!-- NÚT CHUYỂN SANG TRANG 5 -->
+                <button id="toSingleImagePageBtn" class="next-btn" style="margin-top: 30px;">
+                    <i class="fas fa-heart"></i> One more thing for you <i class="fas fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- TRANG 5: TRANG RIÊNG CHỈ CÓ ẢNH cp1.png PHÓNG TO -->
+            <div id="singleImagePage" class="single-image-page" style="display: none;">
+
+                <!-- Container chứa ảnh phóng to -->
+                <div class="full-image-container">
+                    <img src="https://i.postimg.cc/j57BXsnW/cp1.png" alt="For you, full size">
+                </div>
+
+                <!-- Câu nói ngắn bên dưới ảnh (bạn có thể đổi nếu muốn) -->
+                <div class="single-image-quote">
+                    "You're the piece of me I never knew was missing."
+                </div>
+
+                <!-- NÚT QUAY LẠI TRANG HOA -->
+                <button id="backToFlowerFromSingleBtn" class="back-to-flower-btn">
+                    <i class="fas fa-flower"></i> Back to your bouquet <i class="fas fa-flower"></i>
+                </button>
+
+                <div style="margin-top: 25px; color: #b1857a; font-size: 1rem; letter-spacing: 3px;">
+                    ❀ 14.02.2026 ❀
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TẠO HIỆU ỨNG HẠT NỔI NỀN ĐỘNG
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particles = ['✦', '❀', '✿', '·', '☁', '❁', '✾'];
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.fontSize = (Math.random() * 20 + 12) + 'px';
+                particle.style.opacity = Math.random() * 0.2 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+
+        // TẠO HIỆU ỨNG TRÁI TIM + HOA BAY
+        function createFloatingDecor() {
+            const container = document.getElementById('floatingDecor');
+            const icons = ['fa-heart', 'fa-heart', 'fa-flower', 'fa-leaf', 'fa-spa', 'fa-heart', 'fa-flower-daffodil', 'fa-heart', 'fa-flower'];
+            for (let i = 0; i < 45; i++) {
+                const icon = document.createElement('i');
+                icon.className = 'fas ' + icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = Math.random() * 100 + '%';
+                icon.style.animationDelay = Math.random() * 15 + 's';
+                icon.style.animationDuration = (Math.random() * 10 + 14) + 's';
+                icon.style.fontSize = (Math.random() * 20 + 14) + 'px';
+                icon.style.color = i % 2 === 0 ? 'rgba(160, 80, 70, 0.2)' : 'rgba(200, 140, 120, 0.18)';
+                container.appendChild(icon);
+            }
+        }
+
+        // CHUYỂN TRANG
+        const envelopePage = document.getElementById('envelopePage');
+        const questionPage = document.getElementById('questionPage');
+        const valentinePage = document.getElementById('valentinePage');
+        const flowerPage = document.getElementById('flowerPage');
+        const singleImagePage = document.getElementById('singleImagePage');
+        const envelopeIcon = document.getElementById('envelopeClick');
+
+        envelopeIcon.addEventListener('click', function() {
+            envelopePage.style.display = 'none';
+            questionPage.style.display = 'flex';
+        });
+
+        function showValentinePage() {
+            questionPage.style.display = 'none';
+            valentinePage.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('yesBtn').addEventListener('click', showValentinePage);
+        document.getElementById('ofcourseBtn').addEventListener('click', showValentinePage);
+
+        document.getElementById('toFlowerPageBtn').addEventListener('click', function() {
+            valentinePage.style.display = 'none';
+            flowerPage.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('toSingleImagePageBtn').addEventListener('click', function() {
+            flowerPage.style.display = 'none';
+            singleImagePage.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('backToFlowerFromSingleBtn').addEventListener('click', function() {
+            singleImagePage.style.display = 'none';
+            flowerPage.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.onload = function() {
+            createParticles();
+            createFloatingDecor();
+        };
+    </script>
+</body>
+</html>
